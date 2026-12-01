@@ -1,0 +1,82 @@
+{
+  "columns": [
+    {
+      "name": "Batch",
+      "source_value": "args.p",
+      "columnInLogs": [ "LAB", "SAMPLE", "SAMPLE"]
+    },
+    {
+      "name": "individualID",
+      "source_value": "args.p",
+      "lookup_column": "wet_lab.Batch",
+      "value_column": "wet_lab.individualID",
+      "columnInLogs": [ "LAB", "SAMPLE", "individualID"]
+    },
+    {
+      "name": "replicate",
+      "source_value": "args.p",
+      "transformations": [
+        {
+          "type": "pythonic",
+          "operation": "split",
+          "by": "-"
+        },
+        {
+          "type": "pythonic",
+          "operation": "select_index",
+          "index": -1
+        }
+      ],
+      "columnInLogs": [ "LAB", "BATCH", "REP"]
+    },
+    {
+      "name": "Set",
+      "source_value": "args.p",
+      "transformations": [
+        {
+          "type": "pythonic",
+          "operation": "split",
+          "by": "-"
+        },
+        {
+          "type": "pythonic",
+          "operation": "select_range",
+          "end": -1
+        },
+        {
+          "type": "pythonic",
+          "operation": "join",
+          "by": "-"
+        }
+      ],
+      "columnInLogs": [ "LAB", "BATCH", "SET"]
+    },
+    {
+      "name": "Preparer",
+      "source_value": "args.p",
+      "lookup_column": "wet_lab.Batch",
+      "value_column": "wet_lab.Preparer"
+    }
+  ],
+  "swap_correction_df": {
+    "pool_column": "Sample",
+    "demultiplex_version_column": "Version_used",
+    "donor_from": "Donor_name",
+    "donor_to": "Solution"
+  },
+  "demultiplex_paths": {
+    "wo_gt": {
+        "demux": "/path/to/vireoSNP_wo_gt/",
+        "info": "/path/to/demultiplex/info/vireoSNP_wo_gt/"
+    },
+    "w_gt": {
+        "demux": "/path/to/vireoSNP_w_gt/",
+        "info": "/path/to/demultiplex/info/vireoSNP_w_gt/"
+    }
+  },
+  "individualID_conv_df": {
+    "from_donorName": "from",
+    "to_donorName": "to"
+  }
+
+}

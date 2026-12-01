@@ -1,0 +1,9 @@
+name: picard
+channels:
+  - conda-forge
+  - bioconda
+  - anaconda
+  - defaults
+dependencies:
+  - picard
+  
