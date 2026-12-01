@@ -1,0 +1,15 @@
+name: hashsolo
+channels:
+  - conda-forge
+  - bioconda
+  - anaconda
+  - defaults
+dependencies:
+  - 'python=3.10'
+  - 'anndata=0.8.0'
+  - 'scanpy=1.9.3'
+  - pandas
+  - numpy
+  - pip:
+    - regex
+    - solo-sc

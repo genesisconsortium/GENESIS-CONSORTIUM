@@ -1,0 +1,10 @@
+name: gt_demux
+channels:
+  - conda-forge
+  - bioconda
+  - anaconda
+  - defaults
+dependencies:
+  - cellsnp-lite
+  - bcftools
+  - vireoSNP

@@ -1,0 +1,12 @@
+name: pysam
+channels:
+  - conda-forge
+  - bioconda
+  - anaconda
+  - defaults
+dependencies:
+  - 'python=3.11'
+  - 'pysam=0.23'
+  - pip
+  - pip:
+      - 'anndata==0.8.0'
